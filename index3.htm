@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SVG Synth App</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  touch-action: none;
+}
+
+svg {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+/* FX BUTTON – MATCH KNOBS */
+.button {
+  fill: url(#bgMatchButton);
+  stroke: #660000;
+  stroke-width: 2;
+  transition: fill 0.2s ease, stroke 0.2s ease, filter 0.2s ease;
+}
+
+/* Button text */
+.tiny {
+  fill: #a7ddff;
+  font-size: 12px;
+  font-family: Segoe UI, sans-serif;
+  pointer-events: none;
+}
+
+/* ACTIVE (OCEAN BLUE LIT) */
+.button.active {
+  fill: #0a2433;
+  stroke: #3bbcff;
+  filter: drop-shadow(0 0 8px #1aa3ff);
+}
+
+/* SLIDER THEME MATCH */
+.slider-track {
+  fill: url(#bgMatchKnob);
+  stroke: #660000;
+  stroke-width: 2;
+}
+
+.slider-handle {
+  fill: url(#bgMatchButton);
+  stroke: #ff3333;
+  stroke-width: 2;
+  rx: 6;
+  filter: drop-shadow(0 0 6px #ff3333);
+  cursor: pointer;
+}
+
+/* LED OFF */
+.led {
+  fill: #1a1a1a;
+}
+
+/* LED ON (MATCH FX BUTTON GLOW) */
+.led.on {
+  fill: #ff3333;
+  filter: drop-shadow(0 0 6px #ff3333);
+}
+/* RIGHT BANK BUTTON ACTIVE (DARK RED GLOW) */
+.bank-btn .button.active {
+  fill: #330000;           /* Dark red fill */
+  stroke: #ff3333;         /* Red border */
+  filter: drop-shadow(0 0 8px #ff3333); /* Red glow */
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="fullscreenBtn">FULL SCREEN</div>
+
+<svg id="mainSVG" viewBox="0 0 1700 950" preserveAspectRatio="xMidYMid meet">
+
+<defs>
+  <radialGradient id="bgMatchKnob" cx="35%" cy="30%" r="70%">
+    <stop offset="0%" stop-color="#2a2f38"/>
+    <stop offset="45%" stop-color="#1a1d23"/>
+    <stop offset="100%" stop-color="#0b0e14"/>
+  </radialGradient>
+  <radialGradient id="bgMatchButton" cx="50%" cy="30%" r="80%">
+    <stop offset="0%" stop-color="#2a2f38"/>
+    <stop offset="50%" stop-color="#1a1d23"/>
+    <stop offset="100%" stop-color="#0b0e14"/>
+  </radialGradient>
+</defs>
+
+<!-- MAIN FRAME -->
+<rect width="1700" height="950" fill="#000"/>
+<rect x="100" y="100" width="1500" height="700" rx="20"
+      fill="#000" stroke="#ff3333" stroke-width="4"/>
+
+<!-- CENTER SCREEN (MOVE AFTER MAIN FRAME SO IT SHOWS) -->
+<g id="center-screen" transform="translate(755,259)">
+  <!-- Main screen background -->
+  <rect width="520" height="460" rx="10" fill="url(#bgMatchKnob)" stroke="#1c2f44" stroke-width="3"/>
+
+  <!-- Screen title -->
+  <text x="20" y="30" fill="#cfefff" font-size="16" font-family="Segoe UI, sans-serif" font-weight="bold">
+    Synth Lead & Pads
+  </text>
+
+  <!-- Preset bars -->
+  <g transform="translate(20,60)" fill="#a7ddff" font-size="12" font-family="Segoe UI, sans-serif">
+    <text y="0">MF Pad + LD</text>
+    <rect y="8" width="200" height="6" rx="3" fill="#07131e"/>
+    <rect y="8" width="140" height="6" rx="3" fill="#3bbcff"/>
+
+    <g transform="translate(0,40)">
+      <text y="0">Epic Trance</text>
+      <rect y="8" width="200" height="6" rx="3" fill="#07131e"/>
+      <rect y="8" width="140" height="6" rx="3" fill="#3bbcff"/>
+    </g>
+
+    <g transform="translate(0,80)">
+      <text y="0">OB Pad</text>
+      <rect y="8" width="200" height="6" rx="3" fill="#07131e"/>
+      <rect y="8" width="140" height="6" rx="3" fill="#3bbcff"/>
+    </g>
+
+    <g transform="translate(0,120)">
+      <text y="0">Wide Analog</text>
+      <rect y="8" width="200" height="6" rx="3" fill="#07131e"/>
+      <rect y="8" width="140" height="6" rx="3" fill="#3bbcff"/>
+    </g>
+  </g>
+
+  <!-- Bottom panel inside screen -->
+  <rect y="400" width="520" height="50" rx="8" fill="#05080f" stroke="#3bbcff" stroke-width="1"/>
+  <text x="20" y="430" fill="#7f8894" font-size="12" font-family="Segoe UI, sans-serif">
+    Scene • Motion • Macro
+  </text>
+</g>
+
+<!-- LEFT KNOBS -->
+<g id="left-knobs" transform="translate(220,260)">
+  <g class="knob-group" transform="translate(0,0)">
+    <circle r="28" fill="url(#bgMatchKnob)" stroke="#660000" stroke-width="3"/>
+    <circle r="20" fill="#0b0e14"/>
+    <line x1="0" y1="0" x2="0" y2="-16" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g class="knob-group" transform="translate(86,0)">
+    <circle r="28" fill="url(#bgMatchKnob)" stroke="#660000" stroke-width="3"/>
+    <circle r="20" fill="#0b0e14"/>
+    <line x1="0" y1="0" x2="0" y2="-16" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g class="knob-group" transform="translate(180,0)">
+    <circle r="28" fill="url(#bgMatchKnob)" stroke="#660000" stroke-width="3"/>
+    <circle r="20" fill="#0b0e14"/>
+    <line x1="0" y1="0" x2="0" y2="-16" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g class="knob-group" transform="translate(274,0)">
+    <circle r="28" fill="url(#bgMatchKnob)" stroke="#660000" stroke-width="3"/>
+    <circle r="20" fill="#0b0e14"/>
+    <line x1="0" y1="0" x2="0" y2="-16" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g class="knob-group" transform="translate(366,0)">
+    <circle r="28" fill="url(#bgMatchKnob)" stroke="#660000" stroke-width="3"/>
+    <circle r="20" fill="#0b0e14"/>
+    <line x1="0" y1="0" x2="0" y2="-16" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g class="knob-group" transform="translate(466,0)">
+    <circle r="28" fill="url(#bgMatchKnob)" stroke="#660000" stroke-width="3"/>
+    <circle r="20" fill="#0b0e14"/>
+    <line x1="0" y1="0" x2="0" y2="-16" stroke="#ff4444" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</g>
+
+<!-- OCTAVE BUTTONS (Bottom Right) -->
+<g id="octave-buttons" transform="translate(1360,735)">
+  <!-- Octave Down -->
+  <g class="button-group octave-btn" transform="translate(0,0)">
+    <rect width="100" height="50" rx="10" class="button"/>
+    <text x="50" y="30" class="tiny" text-anchor="middle">Oct ↓</text>
+  </g>
+
+  <!-- Octave Up -->
+  <g class="button-group octave-btn" transform="translate(120,0)">
+    <rect width="100" height="50" rx="10" class="button"/>
+    <text x="50" y="30" class="tiny" text-anchor="middle">Oct ↑</text>
+  </g>
+</g>
+
+<!-- FX BUTTONS -->
+<g id="fx-buttons" transform="translate(220, 335)">
+  <g class="button-group fx-btn" transform="translate(-40,0)">
+    <rect width="80" height="40" rx="8" class="button"/>
+    <text x="40" y="25" class="tiny" text-anchor="middle">FX 1</text>
+  </g>
+  <g class="button-group fx-btn" transform="translate(46,0)">
+    <rect width="80" height="40" rx="8" class="button"/>
+    <text x="40" y="25" class="tiny" text-anchor="middle">FX 2</text>
+  </g>
+  <g class="button-group fx-btn" transform="translate(140,0)">
+    <rect width="80" height="40" rx="8" class="button"/>
+    <text x="40" y="25" class="tiny" text-anchor="middle">FX 3</text>
+  </g>
+  <g class="button-group fx-btn" transform="translate(234,0)">
+    <rect width="80" height="40" rx="8" class="button"/>
+    <text x="40" y="25" class="tiny" text-anchor="middle">FX 4</text>
+  </g>
+  <g class="button-group fx-btn" transform="translate(326,0)">
+    <rect width="80" height="40" rx="8" class="button"/>
+    <text x="40" y="25" class="tiny" text-anchor="middle">FX 5</text>
+  </g>
+  <g class="button-group fx-btn" transform="translate(426,0)">
+    <rect width="80" height="40" rx="8" class="button"/>
+    <text x="40" y="25" class="tiny" text-anchor="middle">FX 6</text>
+  </g>
+</g>
+<g id="right-buttons" transform="translate(1300, 270)"></g>
+
+<script>
+// RIGHT SIDE BANK BUTTONS (exclusive toggle like real Montage)
+const rightBtnGroup = document.getElementById('right-buttons');
+const btnSize = 60;
+const btnSpacing = 10;
+
+let activeBankButton = null; // store the currently active button
+
+for (let row = 0; row < 4; row++) {
+  for (let col = 0; col < 4; col++) {
+    const x = col * (btnSize + btnSpacing);
+    const y = row * (btnSize + btnSpacing);
+
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("class", "button-group bank-btn");
+    g.setAttribute("transform", `translate(${x},${y})`);
+
+    const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    rect.setAttribute("width", btnSize);
+    rect.setAttribute("height", btnSize);
+    rect.setAttribute("rx", 8);
+    rect.setAttribute("class", "button");
+    g.appendChild(rect);
+
+    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    text.setAttribute("x", btnSize / 2);
+    text.setAttribute("y", btnSize / 2 + 5);
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("class", "tiny");
+    text.textContent = `B${row*4 + col + 1}`;
+    g.appendChild(text);
+
+    rightBtnGroup.appendChild(g);
+
+    // Exclusive toggle logic
+    g.addEventListener('pointerdown', () => {
+      if (rect.classList.contains('active')) {
+        // Press the active button → turn off
+        rect.classList.remove('active');
+        activeBankButton = null;
+      } else {
+        // Turn off previous active button
+        if (activeBankButton) activeBankButton.classList.remove('active');
+        // Turn on this button
+        rect.classList.add('active');
+        activeBankButton = rect;
+      }
+    });
+  }
+}
+
+// OCTAVE BUTTON LOGIC
+const octaveUpBtn = document.querySelector('#octave-buttons .octave-btn:nth-child(2) .button');
+const octaveDownBtn = document.querySelector('#octave-buttons .octave-btn:nth-child(1) .button');
+
+let currentOctave = 0; // -1 = down, 0 = normal, +1 = up
+
+function setOctave(oct) {
+  currentOctave = oct;
+
+  // Update button visual state
+  octaveUpBtn.classList.toggle('active', oct === 1);
+  octaveDownBtn.classList.toggle('active', oct === -1);
+
+  console.log('Current octave:', currentOctave);
+
+  // Here you would trigger your synth logic to shift pitch
+  // Example: synth.setOctave(currentOctave);
+}
+
+// Button click events
+octaveUpBtn.parentNode.addEventListener('pointerdown', () => {
+  if (currentOctave === 1) setOctave(0); // toggle back to normal
+  else setOctave(1);
+});
+
+octaveDownBtn.parentNode.addEventListener('pointerdown', () => {
+  if (currentOctave === -1) setOctave(0); // toggle back to normal
+  else setOctave(-1);
+});
+</script>
+
+<!-- SLIDERS GROUP --> <g id="sliders-group" transform="translate(200, 467)"> <!-- Repeat 4 sliders --> <g class="slider" transform="translate(0,0)"> <rect class="slider-track" x="-12" y="0" width="24" height="200" rx="6"/> <rect class="slider-handle" x="-14" y="160" width="28" height="40"/> <g class="led-meter" transform="translate(40,0)"> <!-- 10 LEDs --> <rect class="led" x="0" y="0" width="20" height="12" rx="2"/> <rect class="led" x="0" y="14" width="20" height="12" rx="2"/> <rect class="led" x="0" y="28" width="20" height="12" rx="2"/> <rect class="led" x="0" y="42" width="20" height="12" rx="2"/> <rect class="led" x="0" y="56" width="20" height="12" rx="2"/> <rect class="led" x="0" y="70" width="20" height="12" rx="2"/> <rect class="led" x="0" y="84" width="20" height="12" rx="2"/> <rect class="led" x="0" y="98" width="20" height="12" rx="2"/> <rect class="led" x="0" y="112" width="20" height="12" rx="2"/> <rect class="led" x="0" y="126" width="20" height="12" rx="2"/> </g> </g> <g class="slider" transform="translate(100,0)"> <rect class="slider-track" x="-12" y="0" width="24" height="200" rx="6"/> <rect class="slider-handle" x="-14" y="100" width="28" height="40"/> <g class="led-meter" transform="translate(40,0)"> <rect class="led" x="0" y="0" width="20" height="12" rx="2"/> <rect class="led" x="0" y="14" width="20" height="12" rx="2"/> <rect class="led" x="0" y="28" width="20" height="12" rx="2"/> <rect class="led" x="0" y="42" width="20" height="12" rx="2"/> <rect class="led" x="0" y="56" width="20" height="12" rx="2"/> <rect class="led" x="0" y="70" width="20" height="12" rx="2"/> <rect class="led" x="0" y="84" width="20" height="12" rx="2"/> <rect class="led" x="0" y="98" width="20" height="12" rx="2"/> <rect class="led" x="0" y="112" width="20" height="12" rx="2"/> <rect class="led" x="0" y="126" width="20" height="12" rx="2"/> </g> </g> <g class="slider" transform="translate(200,0)"> <rect class="slider-track" x="-12" y="0" width="24" height="200" rx="6"/> <rect class="slider-handle" x="-14" y="40" width="28" height="40"/> <g class="led-meter" transform="translate(40,0)"> <rect class="led" x="0" y="0" width="20" height="12" rx="2"/> <rect class="led" x="0" y="14" width="20" height="12" rx="2"/> <rect class="led" x="0" y="28" width="20" height="12" rx="2"/> <rect class="led" x="0" y="42" width="20" height="12" rx="2"/> <rect class="led" x="0" y="56" width="20" height="12" rx="2"/> <rect class="led" x="0" y="70" width="20" height="12" rx="2"/> <rect class="led" x="0" y="84" width="20" height="12" rx="2"/> <rect class="led" x="0" y="98" width="20" height="12" rx="2"/> <rect class="led" x="0" y="112" width="20" height="12" rx="2"/> <rect class="led" x="0" y="126" width="20" height="12" rx="2"/> </g> </g> <g class="slider" transform="translate(300,0)"> <rect class="slider-track" x="-12" y="0" width="24" height="200" rx="6"/> <rect class="slider-handle" x="-14" y="100" width="28" height="40"/> <g class="led-meter" transform="translate(40,0)"> <rect class="led" x="0" y="0" width="20" height="12" rx="2"/> <rect class="led" x="0" y="14" width="20" height="12" rx="2"/> <rect class="led" x="0" y="28" width="20" height="12" rx="2"/> <rect class="led" x="0" y="42" width="20" height="12" rx="2"/> <rect class="led" x="0" y="56" width="20" height="12" rx="2"/> <rect class="led" x="0" y="70" width="20" height="12" rx="2"/> <rect class="led" x="0" y="84" width="20" height="12" rx="2"/> <rect class="led" x="0" y="98" width="20" height="12" rx="2"/> <rect class="led" x="0" y="112" width="20" height="12" rx="2"/> <rect class="led" x="0" y="126" width="20" height="12" rx="2"/> </g> </g> </g><!--MAIN KNOB -->
+<g class="knob-group" transform="translate(659,550)"> 
+  <!-- Glow ring -->
+  <circle id="mainGlowRing" r="80" fill="none" stroke="#3bbcff" stroke-width="15" filter="url(#outerRingBlueGlow)">
+    <animate attributeName="opacity" values="0.15;0.95;0.15" dur="1.2s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Knob layers -->
+  <circle r="56" fill="url(#bgMatchKnob)" stroke="#050608" stroke-width="2"/> 
+  <circle r="40" fill="#0b0e14" stroke="#000" stroke-width="1.5"/>
+  <circle r="22" fill="#12151b"/>
+  
+  <!-- Knob indicator line -->
+  <line class="knobLine" x1="0" y1="0" x2="0" y2="-48" stroke="#ff4444" stroke-width="3.5" stroke-linecap="round"/>
+  
+  <!-- Label -->
+  <text y="90" class="tiny" text-anchor="middle" fill="#cc6666"></text>
+</g>
+
+<!-- Gradients and Filters (place inside <defs>) -->
+<defs>
+  <radialGradient id="bgMatchKnob" cx="35%" cy="30%" r="70%">
+    <stop offset="0%" stop-color="#2a2f38"/>
+    <stop offset="45%" stop-color="#1a1d23"/>
+    <stop offset="100%" stop-color="#0b0e14"/>
+  </radialGradient>
+
+  <filter id="outerRingBlueGlow">
+    <feGaussianBlur stdDeviation="7" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+</defs>
+<!-- ENTER & EXIT BUTTONS (Above Octave Buttons) -->
+<g id="enter-exit-buttons" transform="translate(1360, 615)"> <!-- 70px above Octave buttons -->
+  <!-- Enter Button -->
+  <g class="button-group enter-btn" transform="translate(0,0)">
+    <rect width="100" height="50" rx="10" class="button"/>
+    <text x="50" y="30" class="tiny" text-anchor="middle">Enter</text>
+  </g>
+
+  <!-- Exit Button -->
+  <g class="button-group exit-btn" transform="translate(120,0)">
+    <rect width="100" height="50" rx="10" class="button"/>
+    <text x="50" y="30" class="tiny" text-anchor="middle">Exit</text>
+  </g>
+</g>
+
+</svg>
+
+<script>
+// FX BUTTONS
+document.querySelectorAll('.fx-btn').forEach(btn => {
+  const rect = btn.querySelector('.button');
+  btn.addEventListener('pointerdown', () => rect.classList.toggle('active'));
+});
+
+// SLIDERS + LED METERS
+document.querySelectorAll('.slider').forEach(slider => {
+  const handle = slider.querySelector('.slider-handle');
+  const track = slider.querySelector('.slider-track');
+  const leds = Array.from(slider.querySelectorAll('.led-meter .led')).reverse();
+
+  const trackHeight = parseFloat(track.getAttribute('height'));
+  const handleHeight = parseFloat(handle.getAttribute('height'));
+  const MIN_Y = 0;
+  const MAX_Y = trackHeight - handleHeight;
+
+  let targetY = parseFloat(handle.getAttribute('y'));
+  let value = targetY;
+
+  let dragging = false;
+  let startY = 0;
+  let startValue = 0;
+
+  function updateLEDs() {
+    const level = 1 - targetY / MAX_Y;
+    leds.forEach((led, i) => {
+      if (level >= (i + 1) / leds.length) led.classList.add('on');
+      else led.classList.remove('on');
+    });
+  }
+
+  function animate() {
+    value += (targetY - value) * 0.18;
+    handle.setAttribute('y', value);
+    updateLEDs();
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  handle.addEventListener('pointerdown', e => {
+    dragging = true;
+    startY = e.clientY;
+    startValue = targetY;
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dy = e.clientY - startY;
+    targetY = Math.min(Math.max(startValue + dy, MIN_Y), MAX_Y);
+  });
+  handle.addEventListener('pointerup', e => {
+    dragging = false;
+    handle.releasePointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointercancel', e => {
+    dragging = false;
+    handle.releasePointerCapture(e.pointerId);
+  });
+});
+
+// ENTER & EXIT BUTTONS (momentary, light briefly)
+document.querySelectorAll('#enter-exit-buttons .button-group').forEach(btnGroup => {
+  const rect = btnGroup.querySelector('.button');
+
+  btnGroup.addEventListener('pointerdown', () => {
+    // Add "active" class to light up
+    rect.classList.add('active');
+
+    // Remove "active" after short delay (300ms)
+    setTimeout(() => rect.classList.remove('active'), 300);
+
+    console.log(rect.parentNode.classList.contains('enter-btn') ? 'Enter pressed' : 'Exit pressed');
+    // Trigger your synth or navigation logic here
+  });
+});
+</script>
+
+</body>
+</html>       

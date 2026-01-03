@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVG Background with Panel & Fullscreen</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+  svg {
+    width: 100vw;
+    height: 100vh;
+    display: block;
+  }
+  #fullscreenBtn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background: #0b0e14;
+    color: #ff3333;
+    border: 2px solid #ff3333;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: sans-serif;
+    font-size: 14px;
+    user-select: none;
+  }
+  #fullscreenBtn:hover {
+    background: #120000;
+  }
+
+  /* FX Button styles */
+  .button {
+    fill: #0b0e14;
+    stroke: #ff3333;
+    stroke-width: 2;
+    cursor: pointer;
+  }
+
+  .button.active {
+    fill: #3bbcff; /* ocean sky blue */
+    stroke: #7fdcff;
+  }
+
+  .tiny {
+    fill: #ff3333;
+    font-size: 13px;
+    font-family: Segoe UI, Arial, sans-serif;
+    pointer-events: none;
+  }
+
+  .button.active + .tiny {
+    fill: #001b2e;
+  }
+</style>
+</head>
+<body>
+
+<div id="fullscreenBtn">FULL SCREEN</div>
+
+<svg id="mainSVG" viewBox="0 0 1700 950" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <radialGradient id="bg3D" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a1d23"/>
+      <stop offset="30%" stop-color="#242830"/>
+      <stop offset="60%" stop-color="#0f1217"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+
+    <radialGradient id="bgHighlight" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.08)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1a33"/>
+      <stop offset="100%" stop-color="#04070f"/>
+    </linearGradient>
+
+    <filter id="screenGlow">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Knob background match -->
+    <radialGradient id="bgMatchKnob" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2a2f38"/>
+      <stop offset="45%" stop-color="#1a1d23"/>
+      <stop offset="100%" stop-color="#0b0e14"/>
+    </radialGradient>
+
+    <!-- Outer red glow -->
+    <filter id="outerRingRedGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Outer blue glow -->
+    <filter id="outerRingBlueGlow">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+  </defs>
+
+  <!-- Background -->
+  <rect width="1700" height="950" fill="url(#bg3D)"/>
+  <rect width="1700" height="950" fill="url(#bgHighlight)"/>
+
+  <!-- Main Panel -->
+  <rect x="100" y="100"
+        width="1660" height="704"
+        rx="20"
+        fill="#000000"
+        stroke="#ff3333"
+        stroke-width="3"/>
+
+  <!-- Center Screen -->
+  <rect x="490" y="155"
+        width="800" height="320"
+        rx="14"
+        fill="url(#screenGrad)"
+        stroke="#ff3333"
+        stroke-width="2"
+        filter="url(#screenGlow)"/>
+
+  <!-- BANK PANEL -->
+  <rect x="370" y="550"
+        width="960" height="220"
+        rx="16"
+        fill="#000000"
+        stroke="#ff3333"
+        stroke-width="2"/>
+
+  <!-- FX Buttons Top Row -->
+  <g id="fx-buttons-top" transform="translate(400, 600)">
+    <!-- spacing: 110px -->
+    <g class="button-group" transform="translate(0,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">A 1</text>
+    </g>
+
+    <g class="button-group" transform="translate(110,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">A 2</text>
+    </g>
+
+    <g class="button-group" transform="translate(220,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">A 3</text>
+    </g>
+
+    <g class="button-group" transform="translate(330,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">A 4</text>
+    </g>
+
+    <g class="button-group" transform="translate(440,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">A 5</text>
+    </g>
+
+    <g class="button-group" transform="translate(550,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">A 6</text>
+    </g>
+
+    <g class="button-group" transform="translate(660,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">A 7</text>
+    </g>
+
+    <g class="button-group" transform="translate(770,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">A 8</text>
+    </g>
+  </g>
+  <!-- FX Buttons Bottom Row -->
+  <g id="fx-buttons" transform="translate(400, 650)">
+    <!-- spacing: 110px -->
+    <g class="button-group" transform="translate(0,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">FX 1</text>
+    </g>
+
+    <g class="button-group" transform="translate(110,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">FX 2</text>
+    </g>
+
+    <g class="button-group" transform="translate(220,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">FX 3</text>
+    </g>
+
+    <g class="button-group" transform="translate(330,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">FX 4</text>
+    </g>
+
+    <g class="button-group" transform="translate(440,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">FX 5</text>
+    </g>
+
+    <g class="button-group" transform="translate(550,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">FX 6</text>
+    </g>
+
+    <g class="button-group" transform="translate(660,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">FX 7</text>
+    </g>
+
+    <g class="button-group" transform="translate(770,0)">
+      <rect width="80" height="40" rx="8" class="button"/>
+      <text x="40" y="25" class="tiny" text-anchor="middle">FX 8</text>
+    </g>
+  </g>
+
+  <!-- MAIN KNOB -->
+  <g class="knob-group" transform="translate(300,270)">
+    <circle id="mainGlowRing" r="100" fill="none" stroke="#3bbcff" stroke-width="6" filter="url(#outerRingBlueGlow)">
+      <animate attributeName="opacity" values="0.15;0.95;0.15" dur="1.2s" repeatCount="indefinite" />
+    </circle>
+
+    <circle r="56" fill="url(#bgMatchKnob)" stroke="#050608" stroke-width="2"/>
+    <circle r="40" fill="#0b0e14" stroke="#000" stroke-width="1.5"/>
+    <circle r="22" fill="#12151b"/>
+    <line class="knobLine" x1="0" y1="0" x2="0" y2="-48" stroke="#ff4444" stroke-width="3.5" stroke-linecap="round"/>
+    <text y="90" class="tiny" text-anchor="middle" fill="#cc6666">MAIN</text>
+  </g>
+
+<script>
+  const fsBtn = document.getElementById('fullscreenBtn');
+  const svgEl = document.getElementById('mainSVG');
+
+  fsBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      svgEl.requestFullscreen?.() || svgEl.webkitRequestFullscreen?.() || svgEl.msRequestFullscreen?.();
+    } else {
+      document.exitFullscreen?.() || document.webkitExitFullscreen?.() || document.msExitFullscreen?.();
+    }
+  });
+
+  document.querySelectorAll('.button-group').forEach(group => {
+    const rect = group.querySelector('.button');
+    rect.addEventListener('click', () => rect.classList.toggle('active'));
+  });
+
+  /* ===== MAIN KNOB ===== */
+  const mainKnob = document.querySelector('.knob-group');
+  const mainIndicator = mainKnob.querySelector('.knobLine');
+  const MIN = -135, MAX = 135, SENSITIVITY = 0.7;
+  let value = 0, target = 0, dragging = false, startX = 0, startValue = 0;
+  const clamp = (v,min,max)=>Math.min(max,Math.max(min,v));
+  const lerp = (a,b,t)=>a+(b-a)*t;
+  function animateMainKnob(){value=lerp(value,target,0.15);mainIndicator.setAttribute('transform',`rotate(${value})`);requestAnimationFrame(animateMainKnob);}
+  animateMainKnob();
+  mainKnob.addEventListener('pointerdown', e=>{dragging=true;startX=e.clientX;startValue=target;mainKnob.setPointerCapture(e.pointerId);});
+  mainKnob.addEventListener('pointermove', e=>{if(!dragging) return; const dx=e.clientX-startX; target=clamp(startValue+dx*SENSITIVITY,MIN,MAX);});
+  mainKnob.addEventListener('pointerup',()=>dragging=false);
+  mainKnob.addEventListener('pointercancel',()=>dragging=false);
+
+  /* ===== SMALL KNOBS ===== */
+  document.querySelectorAll('.small-knob').forEach(knob => {
+    const indicator = knob.querySelector('.knobLineSmall');
+    const MIN = -135, MAX = 135, SENSITIVITY = 0.6;
+    let value = 0, target = 0, dragging = false, startX = 0, startValue = 0;
+    function animate() {
+      value = lerp(value, target, 0.15);
+      indicator.setAttribute('transform', `rotate(${value} 0 0)`);
+      requestAnimationFrame(animate);
+    }
+    animate();
+    knob.addEventListener('pointerdown', e => { dragging = true; startX = e.clientX; startValue = target; knob.setPointerCapture(e.pointerId); });
+    knob.addEventListener('pointermove', e => { if(!dragging) return; const dx = e.clientX - startX; target = clamp(startValue + dx*SENSITIVITY, MIN, MAX); });
+    knob.addEventListener('pointerup', () => dragging = false);
+    knob.addEventListener('pointercancel', () => dragging = false);
+  });
+
+  /* ===== MOD WHEEL ===== */
+  const modGroup = document.getElementById('mod-wheel');
+  const modWheel = document.getElementById('modWheel');
+  const MAX_MOD = 60; // pixels
+  let modValue = 0, draggingMod = false, startY = 0, startValueMod = 0;
+  let smoothValue = 0;
+  function animateMod() {
+    smoothValue = lerp(smoothValue, modValue, 0.2);
+    modWheel.setAttribute('transform', `translate(0, ${smoothValue})`);
+    requestAnimationFrame(animateMod);
+  }
+  animateMod();
+  modGroup.addEventListener('pointerdown', e => { draggingMod = true; startY = e.clientY; startValueMod = modValue; modGroup.setPointerCapture(e.pointerId); });
+  modGroup.addEventListener('pointermove', e => { if(!draggingMod) return; const dy = e.clientY - startY; modValue = clamp(startValueMod + dy, -MAX_MOD, MAX_MOD); });
+  modGroup.addEventListener('pointerup', () => draggingMod = false);
+  modGroup.addEventListener('pointercancel', () => draggingMod = false);
+
+  /* ===== PITCH BEND WHEEL ===== */
+  const pitchGroup = document.getElementById('pitch-bend');
+  const pitchWheel = document.getElementById('pitchWheel');
+  const MAX_PITCH = 60;
+  let pitchValue = 0, draggingPitch = false, startYPitch = 0, startValuePitch = 0;
+  let smoothPitch = 0;
+  function animatePitch() {
+    smoothPitch = lerp(smoothPitch, pitchValue, 0.2);
+    pitchWheel.setAttribute('transform', `translate(0, ${smoothPitch})`);
+    requestAnimationFrame(animatePitch);
+  }
+  animatePitch();
+  pitchGroup.addEventListener('pointerdown', e => { draggingPitch = true; startYPitch = e.clientY; startValuePitch = pitchValue; pitchGroup.setPointerCapture(e.pointerId); });
+  pitchGroup.addEventListener('pointermove', e => { if(!draggingPitch) return; const dy = e.clientY - startYPitch; pitchValue = clamp(startValuePitch + dy, -MAX_PITCH, MAX_PITCH); });
+  pitchGroup.addEventListener('pointerup', () => draggingPitch = false);
+  pitchGroup.addEventListener('pointercancel', () => draggingPitch = false);
+</script>
+
+</body>
+</html>

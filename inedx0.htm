@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piano VST Style Synth</title>
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #f2f2f2; /* piano desk color */
+  overflow: hidden;
+  touch-action: none;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+svg {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+/* Fullscreen Button */
+#fullscreenBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  background: #fff;
+  color: #333;
+  border: 2px solid #888;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  z-index: 10;
+}
+#fullscreenBtn:hover {
+  background: #eee;
+}
+
+/* Knobs */
+.knob-group circle {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.knob-indicator {
+  stroke: #333;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Buttons */
+.button {
+  fill: #fff;
+  stroke: #555;
+  stroke-width: 2;
+  rx: 6;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.button.active {
+  fill: #fffae6;
+  stroke: #f39c12;
+  filter: drop-shadow(0 0 6px #f39c12);
+}
+
+/* Slider Track */
+.slider-track {
+  fill: #ccc;
+  stroke: #999;
+  stroke-width: 2;
+  rx: 4;
+}
+
+/* Slider Handle */
+.slider-handle {
+  fill: #fff;
+  stroke: #333;
+  stroke-width: 2;
+  rx: 6;
+  cursor: pointer;
+}
+
+/* LED meters */
+.led {
+  fill: #ddd;
+}
+.led.on {
+  fill: #f39c12;
+  filter: drop-shadow(0 0 4px #f39c12);
+}
+
+/* Screen Panel */
+#center-screen rect {
+  fill: rgba(50,50,50,0.85);
+  stroke: #333;
+  stroke-width: 2;
+}
+
+/* Screen Text */
+#center-screen text {
+  fill: #fff;
+  font-weight: bold;
+}
+
+/* FX/Octave Buttons */
+.tiny {
+  fill: #333;
+  font-size: 12px;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<div id="fullscreenBtn">FULL SCREEN</div>
+
+<svg id="mainSVG" viewBox="0 0 1700 950" preserveAspectRatio="xMidYMid meet">
+
+<defs>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="4" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+</defs>
+
+<!-- MAIN FRAME -->
+<rect width="1700" height="950" fill="#dcdcdc"/>
+<rect x="80" y="80" width="1540" height="790" rx="20" fill="#f9f9f9" stroke="#bbb" stroke-width="4"/>
+
+<!-- CENTER SCREEN -->
+<g id="center-screen" transform="translate(760,260)">
+  <rect width="520" height="460" rx="12"/>
+  <text x="20" y="35" font-size="16">Piano Lead & Pads</text>
+</g>
+
+<!-- LEFT KNOBS -->
+<g id="left-knobs" transform="translate(220,260)">
+  <g class="knob-group" transform="translate(0,0)">
+    <circle r="28" fill="#fff" stroke="#999" stroke-width="3"/>
+    <circle r="20" fill="#eee"/>
+    <line class="knob-indicator" x1="0" y1="0" x2="0" y2="-16"/>
+  </g>
+  <g class="knob-group" transform="translate(86,0)">
+    <circle r="28" fill="#fff" stroke="#999" stroke-width="3"/>
+    <circle r="20" fill="#eee"/>
+    <line class="knob-indicator" x1="0" y1="0" x2="0" y2="-16"/>
+  </g>
+  <g class="knob-group" transform="translate(172,0)">
+    <circle r="28" fill="#fff" stroke="#999" stroke-width="3"/>
+    <circle r="20" fill="#eee"/>
+    <line class="knob-indicator" x1="0" y1="0" x2="0" y2="-16"/>
+  </g>
+</g>
+
+<!-- SLIDERS -->
+<g id="sliders-group" transform="translate(200, 470)">
+  <g class="slider" transform="translate(0,0)">
+    <rect class="slider-track" x="-12" y="0" width="24" height="200"/>
+    <rect class="slider-handle" x="-14" y="120" width="28" height="40"/>
+    <g class="led-meter" transform="translate(40,0)">
+      <rect class="led" x="0" y="0" width="20" height="12"/>
+      <rect class="led" x="0" y="14" width="20" height="12"/>
+      <rect class="led" x="0" y="28" width="20" height="12"/>
+      <rect class="led" x="0" y="42" width="20" height="12"/>
+      <rect class="led" x="0" y="56" width="20" height="12"/>
+      <rect class="led" x="0" y="70" width="20" height="12"/>
+      <rect class="led" x="0" y="84" width="20" height="12"/>
+      <rect class="led" x="0" y="98" width="20" height="12"/>
+      <rect class="led" x="0" y="112" width="20" height="12"/>
+      <rect class="led" x="0" y="126" width="20" height="12"/>
+    </g>
+  </g>
+</g>
+
+<!-- FX Buttons -->
+<g id="fx-buttons" transform="translate(220, 350)">
+  <g class="button-group fx-btn" transform="translate(0,0)">
+    <rect width="80" height="40" class="button"/>
+    <text x="40" y="25" class="tiny" text-anchor="middle">FX 1</text>
+  </g>
+  <g class="button-group fx-btn" transform="translate(100,0)">
+    <rect width="80" height="40" class="button"/>
+    <text x="40" y="25" class="tiny" text-anchor="middle">FX 2</text>
+  </g>
+</g>
+
+</svg>
+
+<script>
+// FX BUTTONS
+document.querySelectorAll('.fx-btn').forEach(btn => {
+  const rect = btn.querySelector('.button');
+  btn.addEventListener('pointerdown', () => rect.classList.toggle('active'));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+  <defs>
+    <!-- Background gradients -->
+    <radialGradient id="bg3D" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a1d23"/>
+      <stop offset="30%" stop-color="#242830"/>
+      <stop offset="60%" stop-color="#0f1217"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+
+    <radialGradient id="bgHighlight" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.08)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1a33"/>
+      <stop offset="100%" stop-color="#04070f"/>
+    </linearGradient>
+
+    <filter id="screenGlow">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Knob background match -->
+    <radialGradient id="bgMatchKnob" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2a2f38"/>
+      <stop offset="45%" stop-color="#1a1d23"/>
+      <stop offset="100%" stop-color="#0b0e14"/>
+    </radialGradient>
+
+    <!-- Handle gradient for 3D fader effect -->
+    <linearGradient id="handleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c1c1c"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </linearGradient>
+
+    <!-- Outer glows -->
+    <filter id="outerRingRedGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="outerRingBlueGlow">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="knobPanelClip">
+  <rect x="100" y="110" width="500" height="220" rx="14"/>
+</clipPath>
+

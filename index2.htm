@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SVG Synth App</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  touch-action: none;
+}
+
+svg {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+#fullscreenBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  background: #0b0e14;
+  color: #ff3333;
+  border: 2px solid #ff3333;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: sans-serif;
+  font-size: 14px;
+  user-select: none;
+  z-index: 10;
+}
+
+#fullscreenBtn:hover { background: #120000; }
+
+.tiny {
+  fill: #ff3333;
+  font-size: 13px;
+  font-family: Segoe UI, Arial, sans-serif;
+  pointer-events: none;
+}
+
+.level {
+  height: 6px;
+  background: #07131e;
+  border-radius: 4px;
+  position: relative;
+}
+
+.level::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 70%;
+  background: #3bbcff;
+  border-radius: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="fullscreenBtn">FULL SCREEN</div>
+
+<svg id="mainSVG" viewBox="0 0 1700 950" preserveAspectRatio="xMidYMid meet">
+
+<defs>
+  <radialGradient id="bgMatchKnob" cx="35%" cy="30%" r="70%">
+    <stop offset="0%" stop-color="#2a2f38"/>
+    <stop offset="45%" stop-color="#1a1d23"/>
+    <stop offset="100%" stop-color="#0b0e14"/>
+  </radialGradient>
+
+  <filter id="outerRingBlueGlow">
+    <feGaussianBlur stdDeviation="6" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+</defs>
+
+<!-- MAIN FRAME -->
+<rect width="1700" height="950" fill="#000"/>
+<rect x="100" y="100" width="1500" height="700" rx="20"
+      fill="#000" stroke="#ff3333" stroke-width="4"/>
+
+<!-- SMALL KNOBS -->
+  <g id="small-knobs" transform="translate(200,400)">
+    <g class="knob-group" transform="translate(0,0)">
+      <g class="led-rot" transform="rotate(-135)">
+        <circle cx="0" cy="-36" r="28" fill="#0b0e14" stroke="#330000" stroke-width="2"/>
+        <circle cx="0" cy="-45" r="2.5" fill="#ff3333"/>
+      </g>
+    </g>
+
+  <g class="knob-group" transform="translate(100,0)">
+    <use href="#small-knobs g"/>
+  </g>
+
+  <g class="knob-group" transform="translate(200,0)">
+    <use href="#small-knobs g"/>
+  </g>
+
+  <g class="knob-group" transform="translate(300,0)">
+    <use href="#small-knobs g"/>
+  </g>
+</g>
+
+<!-- CENTER SCREEN -->
+<g transform="translate(700,250)">
+  <rect width="520" height="460" rx="10"
+        fill="url(#bgMatchKnob)" stroke="#1c2f44"/>
+
+  <text x="10" y="20" fill="#cfefff" font-size="14">Synth Lead & Pads</text>
+
+  <g transform="translate(10,40)" fill="#a7ddff" font-size="11">
+    <text y="0">MF Pad + LD</text>
+    <rect y="8" width="200" height="6" rx="3" fill="#07131e"/>
+    <rect y="8" width="140" height="6" rx="3" fill="#3bbcff"/>
+
+    <g transform="translate(0,40)">
+      <text y="0">Epic Trance</text>
+      <rect y="8" width="200" height="6" rx="3" fill="#07131e"/>
+      <rect y="8" width="140" height="6" rx="3" fill="#3bbcff"/>
+    </g>
+
+    <g transform="translate(0,80)">
+      <text y="0">OB Pad</text>
+      <rect y="8" width="200" height="6" rx="3" fill="#07131e"/>
+      <rect y="8" width="140" height="6" rx="3" fill="#3bbcff"/>
+    </g>
+
+    <g transform="translate(0,120)">
+      <text y="0">Wide Analog</text>
+      <rect y="8" width="200" height="6" rx="3" fill="#07131e"/>
+      <rect y="8" width="140" height="6" rx="3" fill="#3bbcff"/>
+    </g>
+  </g>
+
+  <!-- CENTER BOTTOM PANEL -->
+  <rect y="215" width="320" height="35" rx="8" fill="#05080f"/>
+  <text x="10" y="238" fill="#7f8894" font-size="11">
+    Scene • Motion • Macro
+  </text>
+</g>
+
+</svg>
+
+<script>
+document.querySelectorAll('.knob-group').forEach(knob => {
+  const line = knob.querySelector('.knobLine');
+  const led = knob.querySelector('.led-rot');
+  if (!line || !led) return;
+
+  const observer = new MutationObserver(() => {
+    const t = line.getAttribute('transform') || '';
+    let a = parseFloat((t.match(/rotate\(([-\d.]+)/) || [0,0])[1]);
+    a = Math.max(-135, Math.min(135, a));
+    led.setAttribute('transform', `rotate(${a})`);
+  });
+
+  observer.observe(line, { attributes: true });
+});
+</script>
+
+</body>
+</html>
